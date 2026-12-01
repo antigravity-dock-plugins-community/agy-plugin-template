@@ -1,5 +1,7 @@
 # 🤖 让 AI 帮你照着模板写 AGY Dock 插件（复制即用）
 
+**简体中文** · [English](./AI_PROMPT.en.md)
+
 把下面这段提示词直接发给 Antigravity（或任何 AI 编程助手），替换掉最后一句话里你想做的功能即可：
 
 ---

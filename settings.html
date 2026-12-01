@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -71,29 +71,59 @@
   <div class="card">
     <div class="row">
       <div>
-        <div class="label">启用核心功能</div>
-        <div class="hint">关闭后插件进程保持待机，不注入或修改页面</div>
+        <div id="lblEnabled" class="label">Enable Core Feature</div>
+        <div id="hintEnabled" class="hint">When off, the daemon stays idle without modifying pages</div>
       </div>
       <input id="enabled" type="checkbox" checked />
     </div>
 
     <div>
-      <div class="label" style="margin-bottom: 6px;">检测周期（毫秒）</div>
+      <div id="lblInterval" class="label" style="margin-bottom: 6px;">Poll Interval (ms)</div>
       <input id="pollIntervalMs" type="number" min="1000" step="500" value="3000" />
     </div>
 
     <div>
-      <div class="label" style="margin-bottom: 6px;">自定义备注</div>
+      <div id="lblNote" class="label" style="margin-bottom: 6px;">Custom Note</div>
       <input id="note" type="text" placeholder="Hello AGY Dock!" />
     </div>
 
     <div class="actions">
-      <button id="resetBtn" class="btn-secondary" type="button">恢复默认</button>
-      <button id="saveBtn" class="btn-primary" type="button">保存设置</button>
+      <button id="resetBtn" class="btn-secondary" type="button">Reset</button>
+      <button id="saveBtn" class="btn-primary" type="button">Save</button>
     </div>
   </div>
 
   <script>
+    const isZh = (navigator.language || '').toLowerCase().startsWith('zh');
+    const I18N = isZh
+      ? {
+          lblEnabled: '启用核心功能',
+          hintEnabled: '关闭后插件进程保持待机，不注入或修改页面',
+          lblInterval: '检测周期（毫秒）',
+          lblNote: '自定义备注',
+          reset: '恢复默认',
+          save: '保存设置',
+          savedToast: '设置已保存',
+          resetToast: '已恢复默认设置',
+        }
+      : {
+          lblEnabled: 'Enable Core Feature',
+          hintEnabled: 'When off, the daemon stays idle without modifying pages',
+          lblInterval: 'Poll Interval (ms)',
+          lblNote: 'Custom Note',
+          reset: 'Reset',
+          save: 'Save',
+          savedToast: 'Settings saved',
+          resetToast: 'Settings reset to defaults',
+        };
+
+    document.getElementById('lblEnabled').textContent = I18N.lblEnabled;
+    document.getElementById('hintEnabled').textContent = I18N.hintEnabled;
+    document.getElementById('lblInterval').textContent = I18N.lblInterval;
+    document.getElementById('lblNote').textContent = I18N.lblNote;
+    document.getElementById('resetBtn').textContent = I18N.reset;
+    document.getElementById('saveBtn').textContent = I18N.save;
+
     const DEFAULTS = { enabled: true, pollIntervalMs: 3000, note: 'Hello AGY Dock!' };
     const enabledEl = document.getElementById('enabled');
     const pollEl = document.getElementById('pollIntervalMs');
@@ -122,7 +152,7 @@
       };
       if (window.AGYPluginSettings) {
         await window.AGYPluginSettings.save(next, { restartIfRunning: true });
-        window.AGYPluginSettings.toast('设置已保存', 'ok');
+        window.AGYPluginSettings.toast(I18N.savedToast, 'ok');
       }
     });
 
@@ -130,7 +160,7 @@
       if (window.AGYPluginSettings) {
         await window.AGYPluginSettings.reset(DEFAULTS);
         applyForm(DEFAULTS);
-        window.AGYPluginSettings.toast('已恢复默认设置', 'info');
+        window.AGYPluginSettings.toast(I18N.resetToast, 'info');
       } else {
         applyForm(DEFAULTS);
       }

@@ -21,6 +21,7 @@ const EXCLUDED_TOP_LEVEL = new Set([
 const EXCLUDED_FILES = new Set([
   '.gitignore',
   'AI_PROMPT.md',
+  'AI_PROMPT.en.md',
   'plugin.pid',
   'settings.json',
 ]);
