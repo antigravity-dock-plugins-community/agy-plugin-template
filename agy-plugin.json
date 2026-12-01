@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "your-github-username.my-agy-plugin",
+  "name": "My AGY Plugin",
+  "version": "1.0.0",
+  "author": "your-github-username",
+  "description": "A clean Antigravity plugin managed by AGY Dock.",
+  "homepage": "https://github.com/your-github-username/my-agy-plugin",
+  "type": "node-cdp",
+  "command": "node",
+  "launchArgs": [
+    "plugins\\your-github-username.my-agy-plugin\\index.mjs",
+    "--daemon"
+  ],
+  "attachArgs": [
+    "plugins\\your-github-username.my-agy-plugin\\index.mjs",
+    "--daemon"
+  ],
+  "stopArgs": [
+    "plugins\\your-github-username.my-agy-plugin\\index.mjs",
+    "--stop"
+  ],
+  "healthUrl": "http://127.0.0.1:12510/health",
+  "processMatch": "your-github-username.my-agy-plugin\\index.mjs",
+  "enabled": true,
+  "autoAttach": true,
+  "hasSettings": true,
+  "settingsEntry": "settings.html"
+}
